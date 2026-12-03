@@ -1,0 +1,10 @@
+{
+  "TableName": "users_table",
+  "AttributeDefinitions": [{ "AttributeName": "id", "AttributeType": "S" }],
+  "KeySchema": [{ "AttributeName": "id", "KeyType": "HASH" }],
+  "BillingMode": "PAY_PER_REQUEST",
+  "Tags": [
+    { "Key": "project", "Value": "fargate-exercise" },
+    { "Key": "service", "Value": "users-api" }
+  ]
+}

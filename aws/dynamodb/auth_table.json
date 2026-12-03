@@ -1,0 +1,10 @@
+{
+  "TableName": "auth_table",
+  "AttributeDefinitions": [{ "AttributeName": "username", "AttributeType": "S" }],
+  "KeySchema": [{ "AttributeName": "username", "KeyType": "HASH" }],
+  "BillingMode": "PAY_PER_REQUEST",
+  "Tags": [
+    { "Key": "project", "Value": "fargate-exercise" },
+    { "Key": "service", "Value": "auth-api" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "family": "auth-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "executionRoleArn": "arn:aws:iam::${ACCOUNT_ID}:role/${PROJECT}-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::${ACCOUNT_ID}:role/${PROJECT}-auth-api-task-role",
+  "containerDefinitions": [
+    {
+      "name": "auth-api",
+      "image": "${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com/auth-api:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8001, "hostPort": 8001, "protocol": "tcp" }],
+      "environment": [
+        { "name": "PORT", "value": "8001" },
+        { "name": "JAVA_TOOL_OPTIONS", "value": "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC" },
+        { "name": "DB_ENGINE", "value": "dynamodb" },
+        { "name": "TABLE_NAME", "value": "auth_table" },
+        { "name": "AWS_REGION", "value": "${REGION}" }
+      ],
+      "secrets": [
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:ssm:${REGION}:${ACCOUNT_ID}:parameter/${PROJECT}/auth-api/jwt-secret" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/${PROJECT}/auth-api",
+          "awslogs-region": "${REGION}",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
