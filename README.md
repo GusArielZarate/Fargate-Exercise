@@ -1,4 +1,4 @@
-# Fargate-Exercise
+# Fargate-Exercise (Que bonito hace el readme el gemini) 
 
 Cuatro microservicios independientes en Python, Java, Go y JavaScript. En local se ejecutan con Docker Compose y SQLite; en AWS con ECR, ECS Fargate y DynamoDB. La variable `DB_ENGINE` (`sqlite` o `dynamodb`) selecciona la base de datos sin cambiar el código.
 
